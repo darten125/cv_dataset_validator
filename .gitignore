@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.idea/
+.env
+.tmp_tests/
+tmp_pytest/
+tmp_pytest_cases/
+tmp_tests_runner/
+outputs/*
+!outputs/.gitkeep

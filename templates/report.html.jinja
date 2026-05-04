@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CV Dataset Audit Report</title>
+  <style>
+    body {
+      margin: 32px;
+      color: #202124;
+      font-family: Arial, sans-serif;
+      line-height: 1.45;
+    }
+    h1, h2 {
+      margin: 0 0 16px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+    .metric {
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #dadce0;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+  <h1>CV Dataset Audit Report</h1>
+  <p>Generated at {{ generated_at }}</p>
+
+  <section class="summary">
+    <div class="metric"><span>Images</span><strong>{{ total_images }}</strong></div>
+    <div class="metric"><span>Labels</span><strong>{{ total_labels }}</strong></div>
+    <div class="metric"><span>Annotations</span><strong>{{ total_annotations }}</strong></div>
+    <div class="metric"><span>Findings</span><strong>{{ total_findings }}</strong></div>
+  </section>
+
+  <h2>Findings</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th>Type</th>
+        <th>Rule</th>
+        <th>Item</th>
+        <th>Message</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ findings_rows }}
+    </tbody>
+  </table>
+</body>
+</html>
